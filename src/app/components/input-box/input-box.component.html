@@ -1,0 +1,17 @@
+<div class="input-box-container">
+  <textarea
+    [(ngModel)]="messageText"
+    (keydown)="onKeyPress($event)"
+    [disabled]="disabled"
+    placeholder="Type your message..."
+    rows="3"
+    class="message-input"
+  ></textarea>
+  <button
+    (click)="onSend()"
+    [disabled]="disabled || !messageText.trim()"
+    class="send-button"
+  >
+    Send
+  </button>
+</div>

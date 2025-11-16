@@ -1,0 +1,14 @@
+<div class="chat-container">
+  <div class="message-container" #messageContainer>
+    <app-message 
+      *ngFor="let message of messages()" 
+      [message]="message"
+      [isStreaming]="isLoading() && message.role === 'assistant' && message === messages()[messages().length - 1]">
+    </app-message>
+  </div>
+  
+  <app-input-box 
+    [disabled]="isLoading()"
+    (sendMessage)="onSendMessage($event)">
+  </app-input-box>
+</div>
